@@ -1,0 +1,1578 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Monday Mission | Workplace Ministry</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="The Monday Mission equips Christians to thrive in secular workplaces with biblical grounding, practical tools, and daily encouragement." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --color-dark: #0f172a;       /* Primary Dark */
+      --color-darker: #020617;
+      --color-light: #f8fafc;      /* Primary Light */
+      --color-muted: #64748b;
+      --color-border: #1e293b;
+      --color-gold: #d4af37;       /* Accent */
+      --color-gold-soft: #f1e2a5;
+      --radius-lg: 1.25rem;
+      --radius-md: 0.75rem;
+      --shadow-soft: 0 14px 35px rgba(15, 23, 42, 0.3);
+      --transition-fast: 0.18s ease-out;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--color-light);
+      color: var(--color-dark);
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      scroll-margin-top: 5rem;
+    }
+
+    /* Header / Nav */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--color-light);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1.25rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.96rem;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: var(--color-gold);
+      background: radial-gradient(circle at 30% 15%, #e5e7eb, #020617);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-link {
+      position: relative;
+      color: #e2e8f0;
+      font-weight: 400;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -0.25rem;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-gold), #facc15);
+      transition: width var(--transition-fast);
+      border-radius: 999px;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-gold), #facc15);
+      color: #111827;
+      box-shadow: 0 12px 30px rgba(250, 204, 21, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 40px rgba(250, 204, 21, 0.32);
+      filter: brightness(1.02);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-light);
+      border-color: rgba(148, 163, 184, 0.6);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold-soft);
+      transform: translateY(-1px);
+    }
+
+    .nav-donate {
+      padding-inline: 1.15rem;
+      padding-block: 0.5rem;
+      font-size: 0.88rem;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--color-light);
+      cursor: pointer;
+    }
+
+    .nav-toggle:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+    }
+
+    .nav-links-mobile {
+      display: none;
+      flex-direction: column;
+      padding: 0 1.25rem 0.75rem;
+      background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .nav-links-mobile a {
+      padding: 0.6rem 0;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .nav-links-mobile a + a {
+      border-top: 1px solid rgba(30, 64, 175, 0.35);
+    }
+
+    .nav-links-mobile .mobile-donate {
+      margin-top: 0.75rem;
+      align-self: flex-start;
+    }
+
+    .nav-links.open {
+      display: flex;
+    }
+
+    .nav-links-mobile.open {
+      display: flex;
+    }
+
+    /* Hero */
+
+    #hero {
+      background: radial-gradient(circle at top left, #475569 0, #020617 40%, #000 100%);
+      color: var(--color-light);
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.78rem;
+      color: #e5e7eb;
+      width: fit-content;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-tagline i {
+      color: var(--color-gold);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-highlight {
+      color: var(--color-gold-soft);
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: #cbd5f5;
+      max-width: 30rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-primary-cta {
+      width: 100%;
+    }
+
+    .hero-email {
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: flex;
+      align-items: stretch;
+      gap: 0.25rem;
+      padding: 0.25rem 0.25rem 0.25rem 0.85rem;
+    }
+
+    .hero-email-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 0.35rem;
+      color: var(--color-gold-soft);
+      font-size: 0.9rem;
+    }
+
+    .hero-email-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .hero-email-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .hero-email button {
+      min-width: 7.5rem;
+      font-size: 0.8rem;
+      padding-inline: 0.9rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-meta i {
+      color: var(--color-gold-soft);
+      font-size: 0.85rem;
+    }
+
+    .hero-right {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: radial-gradient(circle at top, rgba(148, 163, 184, 0.16), rgba(15, 23, 42, 0.95));
+      padding: 1.4rem 1.25rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-right-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-right-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .hero-right-subtitle {
+      font-size: 0.78rem;
+      color: #9ca3af;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      color: #e5e7eb;
+    }
+
+    .hero-right-body {
+      display: grid;
+      gap: 0.9rem;
+      font-size: 0.85rem;
+      color: #cbd5f5;
+    }
+
+    .hero-right-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .hero-right-item-icon {
+      margin-top: 0.2rem;
+      color: var(--color-gold);
+    }
+
+    .hero-right-item strong {
+      display: block;
+      font-weight: 500;
+      color: #e5e7eb;
+      margin-bottom: 0.1rem;
+    }
+
+    /* Section Headings */
+
+    .section-header {
+      margin-bottom: 2rem;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-muted);
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.35rem;
+      color: #0f172a;
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: #6b7280;
+      max-width: 32rem;
+    }
+
+    /* The Briefing */
+
+    #briefing {
+      background: #ffffff;
+    }
+
+    .briefing-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .video-card {
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      color: var(--color-light);
+      border: 1px solid rgba(15, 23, 42, 0.85);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.38);
+      border-color: rgba(212, 175, 55, 0.7);
+    }
+
+    .video-thumb {
+      position: relative;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 0%, #e5e7eb, #020617);
+      aspect-ratio: 16 / 9;
+      margin-bottom: 0.8rem;
+    }
+
+    .video-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.9));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-play {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-gold-soft);
+      font-size: 1.2rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .video-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.25rem;
+      gap: 0.5rem;
+    }
+
+    .video-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+    }
+
+    .video-duration {
+      font-size: 0.72rem;
+      color: #9ca3af;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .video-tags {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 0.3rem;
+    }
+
+    /* The Compass (Accordion) */
+
+    #compass {
+      background: #f9fafb;
+    }
+
+    .accordion {
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .accordion-item + .accordion-item {
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .accordion-header {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: transparent;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: #0f172a;
+    }
+
+    .accordion-title i {
+      color: var(--color-gold);
+      font-size: 0.8rem;
+    }
+
+    .accordion-icon {
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      transition: transform var(--transition-fast);
+    }
+
+    .accordion-item.open .accordion-icon {
+      transform: rotate(90deg);
+      color: var(--color-gold);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease-out;
+      padding: 0 1rem;
+    }
+
+    .accordion-content {
+      padding-bottom: 0.9rem;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    .accordion-item.open .accordion-body {
+      padding-top: 0;
+    }
+
+    .accordion-item.open .accordion-body-inner {
+      padding-top: 0.25rem;
+    }
+
+    .accordion-body-inner {
+      padding-top: 0.25rem;
+    }
+
+    /* The Team */
+
+    #team {
+      background: #ffffff;
+    }
+
+    .team-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      background: #f9fafb;
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      gap: 0.9rem;
+      align-items: center;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .team-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+      border-color: rgba(212, 175, 55, 0.6);
+      background: #ffffff;
+    }
+
+    .team-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 15%, #e5e7eb, #475569);
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #f9fafb;
+      flex-shrink: 0;
+    }
+
+    .team-info-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .team-info-role {
+      font-size: 0.85rem;
+      color: var(--color-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .team-info-exp {
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+
+    .team-badge {
+      margin-top: 0.3rem;
+      font-size: 0.75rem;
+      color: #6b7280;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .team-badge i {
+      color: var(--color-gold);
+    }
+
+    /* The Foundation (Salvation) */
+
+    #foundation {
+      background: radial-gradient(circle at top, #111827, #020617 55%, #000 100%);
+      color: var(--color-light);
+    }
+
+    #foundation .section-title {
+      color: #e5e7eb;
+    }
+
+    #foundation .section-description {
+      color: #9ca3af;
+    }
+
+    .foundation-inner {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .foundation-intro-card {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 1.1rem 1rem;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.35));
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    .foundation-intro-card i {
+      color: var(--color-gold);
+      margin-right: 0.4rem;
+    }
+
+    .foundation-steps {
+      display: grid;
+      gap: 1rem;
+      position: relative;
+    }
+
+    .foundation-step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem 0.9rem;
+      align-items: flex-start;
+      padding: 0.9rem 0.85rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: radial-gradient(circle at left, rgba(212, 175, 55, 0.18), rgba(15, 23, 42, 0.95));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .foundation-step:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.9);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.95);
+      background: radial-gradient(circle at left, rgba(252, 211, 77, 0.18), rgba(15, 23, 42, 0.98));
+    }
+
+    .foundation-step-number {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-gold-soft);
+      background: radial-gradient(circle at 30% 0, #111827, #020617);
+      margin-top: 0.1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .foundation-step-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .foundation-step-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+    }
+
+    .foundation-step-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .foundation-step-body {
+      grid-column: 1 / -1;
+      font-size: 0.88rem;
+      color: #d1d5db;
+      margin-top: -0.25rem;
+    }
+
+    .foundation-step-emphasis {
+      font-weight: 500;
+      color: var(--color-gold-soft);
+    }
+
+    .foundation-cta {
+      margin-top: 0.3rem;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .foundation-cta strong {
+      color: var(--color-gold-soft);
+      font-weight: 600;
+    }
+
+    /* Footer */
+
+    footer {
+      background: #020617;
+      color: #9ca3af;
+      padding: 2.25rem 0 2rem;
+      border-top: 1px solid #111827;
+    }
+
+    .footer-inner {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #e5e7eb;
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-text {
+      font-size: 0.85rem;
+      max-width: 20rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      border-top: 1px solid #111827;
+      padding-top: 1rem;
+      margin-top: 0.75rem;
+      justify-content: space-between;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .social-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #1f2937;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      font-size: 0.82rem;
+      transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .social-icon:hover {
+      background: #111827;
+      transform: translateY(-1px);
+      border-color: var(--color-gold);
+      color: var(--color-gold-soft);
+    }
+
+    .footer-newsletter {
+      background: #020617;
+      border-radius: var(--radius-md);
+      border: 1px solid #1f2937;
+      padding: 0.9rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-newsletter-title {
+      font-weight: 500;
+      color: #e5e7eb;
+      margin-bottom: 0.35rem;
+    }
+
+    .newsletter-form {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .newsletter-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.15rem 0.25rem 0.15rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #1e293b;
+      background: #020617;
+    }
+
+    .newsletter-input-wrap i {
+      color: var(--color-gold-soft);
+      font-size: 0.9rem;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #e5e7eb;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .newsletter-input::placeholder {
+      color: #6b7280;
+    }
+
+    .newsletter-btn {
+      padding-inline: 0.95rem;
+      padding-block: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    /* Utilities */
+
+    .muted {
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+
+    /* Responsive Layouts */
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2.35rem;
+      }
+
+      .hero-primary-cta {
+        width: auto;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .hero-email {
+        max-width: 360px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-toggle {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-links-mobile {
+        display: none !important;
+      }
+
+      #hero {
+        padding-top: 4.75rem;
+        padding-bottom: 4.5rem;
+      }
+
+      .hero-inner {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 3rem;
+      }
+
+      .hero-title {
+        font-size: 2.7rem;
+      }
+
+      section {
+        padding: 4.25rem 0;
+      }
+
+      .briefing-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .foundation-inner {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: flex-start;
+      }
+
+      .foundation-steps {
+        padding-left: 0.5rem;
+      }
+
+      .footer-inner {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: flex-start;
+      }
+
+      .newsletter-form {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .newsletter-input-wrap {
+        flex: 1;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .foundation-step {
+        padding-inline: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="logo">
+          <div class="logo-mark">
+            <i class="fa-solid fa-briefcase"></i>
+          </div>
+          <span>The Monday Mission</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#briefing" class="nav-link">The Briefing</a>
+          <a href="#compass" class="nav-link">The Compass</a>
+          <a href="#team" class="nav-link">The Team</a>
+          <a href="#foundation" class="nav-link">The Foundation</a>
+          <button class="btn btn-primary nav-donate">
+            <i class="fa-solid fa-heart"></i>
+            <span>Donate</span>
+          </button>
+        </nav>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+      <div class="nav-links-mobile" id="navMobile">
+        <a href="#briefing">The Briefing</a>
+        <a href="#compass">The Compass</a>
+        <a href="#team">The Team</a>
+        <a href="#foundation">The Foundation</a>
+        <button class="btn btn-primary mobile-donate">
+          <i class="fa-solid fa-heart"></i>
+          <span>Donate</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-tagline">
+          <i class="fa-solid fa-building"></i>
+          <span>Workplace discipleship for the real world</span>
+        </div>
+        <h1 class="hero-title">
+          Your Faith <span class="hero-highlight">Shouldn't End</span> Where Your Workday Begins.
+        </h1>
+        <p class="hero-subtitle">
+          The Monday Mission equips Christians to navigate secular and even hostile workplaces with conviction, wisdom, and quiet courage.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary hero-primary-cta" id="heroBriefingCta">
+            <i class="fa-solid fa-play"></i>
+            <span>Start Today's Briefing</span>
+          </button>
+          <form class="hero-email" aria-label="Get the Monday morning email">
+            <span class="hero-email-icon">
+              <i class="fa-solid fa-envelope-open-text"></i>
+            </span>
+            <input type="email" class="hero-email-input" placeholder="Your work email" aria-label="Email" />
+            <button type="submit" class="btn btn-ghost">
+              <span>Get the Email</span>
+            </button>
+          </form>
+        </div>
+        <div class="hero-meta">
+          <span><i class="fa-solid fa-mug-hot"></i> Read in under 3 minutes</span>
+          <span><i class="fa-solid fa-shield-halved"></i> No spam. No politics. Just Scripture and practice.</span>
+        </div>
+      </div>
+
+      <aside class="hero-right" aria-label="Sample Monday Briefing">
+        <div class="hero-right-header">
+          <div>
+            <div class="hero-right-title">Monday Briefing Snapshot</div>
+            <div class="hero-right-subtitle">A weekly reset for your heart and your calendar.</div>
+          </div>
+          <div class="hero-pill">
+            <i class="fa-regular fa-clock"></i>
+            <span>Week 32 · “Hidden Influence”</span>
+          </div>
+        </div>
+        <div class="hero-right-body">
+          <div class="hero-right-item">
+            <div class="hero-right-item-icon">
+              <i class="fa-solid fa-book-bible"></i>
+            </div>
+            <div>
+              <strong>Scripture</strong>
+              <span>“Whatever you do, work heartily, as for the Lord and not for men...” (Colossians 3:23)</span>
+            </div>
+          </div>
+          <div class="hero-right-item">
+            <div class="hero-right-item-icon">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <div>
+              <strong>Scenario</strong>
+              <span>Your manager rewards volume over integrity. The team is cutting corners. How do you quietly resist, yet remain excellent?</span>
+            </div>
+          </div>
+          <div class="hero-right-item">
+            <div class="hero-right-item-icon">
+              <i class="fa-solid fa-compass"></i>
+            </div>
+            <div>
+              <strong>Action</strong>
+              <span>One practice to adopt before your first meeting, and one sentence to pray before you respond to “that” email.</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- The Briefing -->
+  <section id="briefing">
+    <div class="container">
+      <header class="section-header">
+        <div class="section-kicker">The Briefing</div>
+        <h2 class="section-title">Short, sharp guidance for complicated workplaces.</h2>
+        <p class="section-description">
+          Think of this as your Monday huddle: practical, biblical coaching for the meetings, reviews, and politics waiting for you this week.
+        </p>
+      </header>
+
+      <div class="briefing-grid" aria-label="Featured video briefings">
+        <!-- Card 1 -->
+        <article class="video-card">
+          <div class="video-thumb">
+            <div class="video-thumb-overlay">
+              <div class="video-play">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+          </div>
+          <div class="video-meta">
+            <h3 class="video-title">Dealing with Conflict</h3>
+            <span class="video-duration">
+              <i class="fa-regular fa-clock"></i> 6:32
+            </span>
+          </div>
+          <p class="video-tags">
+            Performance reviews · passive-aggressive emails · “speaking the truth in love” without becoming the office chaplain.
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="video-card">
+          <div class="video-thumb">
+            <div class="video-thumb-overlay">
+              <div class="video-play">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+          </div>
+          <div class="video-meta">
+            <h3 class="video-title">Ethical Dilemmas</h3>
+            <span class="video-duration">
+              <i class="fa-regular fa-clock"></i> 7:04
+            </span>
+          </div>
+          <p class="video-tags">
+            Fudged numbers, pressured approvals, “no one will notice.” How to protect your witness when integrity feels expensive.
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="video-card">
+          <div class="video-thumb">
+            <div class="video-thumb-overlay">
+              <div class="video-play">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+          </div>
+          <div class="video-meta">
+            <h3 class="video-title">Witnessing Without Words</h3>
+            <span class="video-duration">
+              <i class="fa-regular fa-clock"></i> 5:18
+            </span>
+          </div>
+          <p class="video-tags">
+            When HR policies are tight and coworkers are skeptical, your excellence, presence, and peace can still preach.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Compass (What We Believe) -->
+  <section id="compass">
+    <div class="container">
+      <header class="section-header">
+        <div class="section-kicker">The Compass</div>
+        <h2 class="section-title">What anchors us when the office is shifting.</h2>
+        <p class="section-description">
+          We are unapologetically orthodox and quietly confident. Our theology is historic, not trendy. Our methods are built for cubicles, not cathedrals.
+        </p>
+      </header>
+
+      <div class="accordion" aria-label="Statement of faith">
+        <!-- Item 1 -->
+        <div class="accordion-item open">
+          <button class="accordion-header" type="button" aria-expanded="true">
+            <span class="accordion-title">
+              <i class="fa-solid fa-book-bible"></i>
+              <span>The Scriptures</span>
+            </span>
+            <span class="accordion-icon">
+              <i class="fa-solid fa-chevron-right"></i>
+            </span>
+          </button>
+          <div class="accordion-body" style="max-height: 200px;">
+            <div class="accordion-body-inner accordion-content">
+              We affirm the Bible as the inspired, authoritative Word of God. It is not a weekend-only document; it speaks to emails, performance reviews, and board meetings as clearly as it does to Sundays. We seek to handle Scripture carefully, humbly, and in context.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="accordion-item">
+          <button class="accordion-header" type="button" aria-expanded="false">
+            <span class="accordion-title">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>The Triune God</span>
+            </span>
+            <span class="accordion-icon">
+              <i class="fa-solid fa-chevron-right"></i>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner accordion-content">
+              We believe in one God—Father, Son, and Holy Spirit—eternally existing in three Persons. The Father sends, the Son saves, and the Spirit sustains you in conference rooms, on Zoom calls, and in every unseen act of faithfulness at work.
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: Theology of Work -->
+        <div class="accordion-item">
+          <button class="accordion-header" type="button" aria-expanded="false">
+            <span class="accordion-title">
+              <i class="fa-solid fa-briefcase"></i>
+              <span>The Theology of Work</span>
+            </span>
+            <span class="accordion-icon">
+              <i class="fa-solid fa-chevron-right"></i>
+            </span>
+          </button>
+          <div class="accordion-body">
+            <div class="accordion-body-inner accordion-content">
+              We believe work is a God-ordained mandate. We are called to excellence and integrity in the marketplace. Your spreadsheet, strategy deck, or customer call is not second-class compared to “ministry.” God uses ordinary jobs in difficult environments to shape you, bless others, and quietly advance His Kingdom.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Team -->
+  <section id="team">
+    <div class="container">
+      <header class="section-header">
+        <div class="section-kicker">The Team</div>
+        <h2 class="section-title">Leaders who have actually carried an ID badge.</h2>
+        <p class="section-description">
+          We’ve spent years in the same conference rooms and corporate hallways you’re walking now. Our content is born from Scripture and shaped by real-world pressure.
+        </p>
+      </header>
+
+      <div class="team-grid" aria-label="Team members">
+        <!-- Member 1 -->
+        <article class="team-card">
+          <div class="team-avatar">RA</div>
+          <div>
+            <div class="team-info-name">Rachel Allen</div>
+            <div class="team-info-role">Founder · Workplace Discipleship Lead</div>
+            <div class="team-info-exp">Past Experience: Former Director of Operations at a Fortune 500 tech firm.</div>
+            <div class="team-badge">
+              <i class="fa-solid fa-people-group"></i>
+              <span>Coached dozens of leaders through career-defining ethical decisions.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Member 2 -->
+        <article class="team-card">
+          <div class="team-avatar">DM</div>
+          <div>
+            <div class="team-info-name">David Martinez</div>
+            <div class="team-info-role">Content Strategist · Theology & Culture</div>
+            <div class="team-info-exp">Past Experience: Former management consultant and bivocational pastor.</div>
+            <div class="team-badge">
+              <i class="fa-solid fa-pen-nib"></i>
+              <span>Helps translate rich theology into language your coworkers can actually hear.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Member 3 -->
+        <article class="team-card">
+          <div class="team-avatar">KC</div>
+          <div>
+            <div class="team-info-name">Kendall Chen</div>
+            <div class="team-info-role">Coaching & Care · Executive Mentor</div>
+            <div class="team-info-exp">Past Experience: Former project manager in a global finance firm.</div>
+            <div class="team-badge">
+              <i class="fa-solid fa-headset"></i>
+              <span>Walks with believers navigating layoffs, promotions, and burnout.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Foundation (Salvation) -->
+  <section id="foundation">
+    <div class="container">
+      <header class="section-header">
+        <div class="section-kicker">The Foundation</div>
+        <h2 class="section-title">Before your title, there is your soul.</h2>
+        <p class="section-description">
+          Our work in the marketplace matters deeply, but it is not ultimate. Your position, performance, and reputation sit on top of a deeper reality: where you stand with Christ.
+        </p>
+      </header>
+
+      <div class="foundation-inner">
+        <div class="foundation-intro-card">
+          <p>
+            <i class="fa-solid fa-scale-balanced"></i>
+            This is our non-negotiable center. We are grateful for coaching, content, and community—but none of it matters if you have never trusted Jesus Himself. The steps below are not slogans; they are the story of the gospel.
+          </p>
+        </div>
+
+        <div class="foundation-steps" aria-label="Plan of salvation steps">
+          <!-- Step 1 -->
+          <article class="foundation-step">
+            <div class="foundation-step-number">1</div>
+            <div class="foundation-step-header">
+              <div class="foundation-step-label">The Audit</div>
+              <div class="foundation-step-title">Sin</div>
+            </div>
+            <div class="foundation-step-body">
+              Before God, your life is not measured by annual reviews or 360 feedback. Scripture says
+              <span class="foundation-step-emphasis">“all have sinned and fall short of the glory of God”</span> (Romans 3:23). Even our best efforts are stained by pride, selfishness, and rebellion. The audit is honest—and it finds us lacking.
+            </div>
+          </article>
+
+          <!-- Step 2 -->
+          <article class="foundation-step">
+            <div class="foundation-step-number">2</div>
+            <div class="foundation-step-header">
+              <div class="foundation-step-label">The Cost</div>
+              <div class="foundation-step-title">Separation</div>
+            </div>
+            <div class="foundation-step-body">
+              Sin is not a minor HR violation; it is a break in relationship with a holy God.
+              <span class="foundation-step-emphasis">“The wages of sin is death”</span> (Romans 6:23)—not just physical death, but spiritual separation now and forever. Left on our own, no promotion, paycheck, or performance can bridge that gap.
+            </div>
+          </article>
+
+          <!-- Step 3 -->
+          <article class="foundation-step">
+            <div class="foundation-step-number">3</div>
+            <div class="foundation-step-header">
+              <div class="foundation-step-label">The Payment</div>
+              <div class="foundation-step-title">Jesus</div>
+            </div>
+            <div class="foundation-step-body">
+              Into our debt steps Christ. Fully God and fully man, He lived the sinless life we failed to live and died the death we deserved. On the cross, He bore the penalty of our sin; in the resurrection, He broke the power of death. The ledger is not “adjusted”—it is paid in full.
+            </div>
+          </article>
+
+          <!-- Step 4 -->
+          <article class="foundation-step">
+            <div class="foundation-step-number">4</div>
+            <div class="foundation-step-header">
+              <div class="foundation-step-label">The Promotion</div>
+              <div class="foundation-step-title">New Life</div>
+            </div>
+            <div class="foundation-step-body">
+              Salvation is not simply a transfer to a “religious” department. By turning from sin and trusting in Christ alone, you are forgiven, adopted, and given new life.
+              <span class="foundation-step-emphasis">You are secure, not because you perform, but because Jesus has.</span> From there, every task—no matter how small—can become worship.
+              <div class="foundation-cta">
+                If you have questions about this, or sense God drawing you to Himself, we would be honored to help you take the next step.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">The Monday Mission</div>
+          <p class="footer-text">
+            A workplace ministry built for Christians in boardrooms, break rooms, and everywhere in between. Quietly faithful. Deeply rooted.
+          </p>
+
+          <div class="footer-bottom">
+            <span>© 2025 The Monday Mission. All rights reserved.</span>
+            <div class="footer-social" aria-label="Social media links">
+              <span>Connect:</span>
+              <a href="#" class="social-icon" aria-label="LinkedIn">
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="#" class="social-icon" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a href="#" class="social-icon" aria-label="Podcast">
+                <i class="fa-solid fa-podcast"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-newsletter" id="newsletter">
+          <div class="footer-newsletter-title">Get the Monday Morning Email</div>
+          <p class="muted">
+            One email each Monday to re-center your heart before the first meeting hits your calendar.
+          </p>
+          <form class="newsletter-form" aria-label="Footer newsletter signup">
+            <div class="newsletter-input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" class="newsletter-input" placeholder="you@company.com" aria-label="Email" />
+            </div>
+            <button type="submit" class="btn btn-primary newsletter-btn">
+              <span>Subscribe</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMobile = document.getElementById('navMobile');
+
+    if (navToggle && navMobile) {
+      navToggle.addEventListener('click', () => {
+        const isOpen = navMobile.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+
+      navMobile.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navMobile.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Smooth scroll helper (to account for sticky header spacing)
+    function smoothScrollTo(targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const headerOffset = 72;
+      const rect = target.getBoundingClientRect();
+      const offsetTop = rect.top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+    }
+
+    // Hero CTA scroll to Briefing
+    const heroBriefingCta = document.getElementById('heroBriefingCta');
+    if (heroBriefingCta) {
+      heroBriefingCta.addEventListener('click', () => {
+        smoothScrollTo('briefing');
+      });
+    }
+
+    // Override nav link default scroll to use custom offset
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href').substring(1);
+        if (!targetId) return;
+        const targetElement = document.getElementById(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          smoothScrollTo(targetId);
+        }
+      });
+    });
+
+    // Accordion behavior
+    const accordionItems = document.querySelectorAll('.accordion-item');
+
+    accordionItems.forEach(item => {
+      const header = item.querySelector('.accordion-header');
+      const body = item.querySelector('.accordion-body');
+
+      header.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+
+        // Close others (one at a time)
+        accordionItems.forEach(otherItem => {
+          if (otherItem !== item) {
+            otherItem.classList.remove('open');
+            const otherBody = otherItem.querySelector('.accordion-body');
+            if (otherBody) {
+              otherBody.style.maxHeight = '0px';
+            }
+            const otherHeader = otherItem.querySelector('.accordion-header');
+            if (otherHeader) {
+              otherHeader.setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+
+        // Toggle current
+        if (!isOpen) {
+          item.classList.add('open');
+          body.style.maxHeight = body.scrollHeight + 'px';
+          header.setAttribute('aria-expanded', 'true');
+        } else {
+          item.classList.remove('open');
+          body.style.maxHeight = '0px';
+          header.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
+    // Initialize open accordion item heights on load
+    window.addEventListener('load', () => {
+      document.querySelectorAll('.accordion-item.open .accordion-body').forEach(body => {
+        body.style.maxHeight = body.scrollHeight + 'px';
+      });
+    });
+  </script>
+</body>
+</html>
+```
